@@ -1,0 +1,531 @@
+laitian-site/
+├── index.html          (главная)
+├── catalog.html        (каталог с детальными позициями)
+├── about.html          (о компании)
+├── contacts.html       (контакты + форма)
+└── style.css           (общие стили)
+/* ——— Сброс и переменные ——— */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+    --dark: #0b1a2e;
+    --gold: #f1c40f;
+    --light-bg: #f8fafc;
+    --gray: #3a4a5a;
+    --card-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    color: #1e1e2a;
+    background: var(--light-bg);
+    line-height: 1.6;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+a { text-decoration: none; color: inherit; }
+
+/* ——— Шапка ——— */
+header {
+    background: var(--dark);
+    color: #fff;
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+}
+.logo span { color: var(--gold); }
+.logo small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #a0b8cc;
+}
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a {
+    color: #e0e8f0;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+nav a:hover, nav a.active {
+    background: var(--gold);
+    color: var(--dark);
+}
+.header-phone { font-weight: 600; color: var(--gold); }
+
+/* ——— Кнопки ——— */
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 12px 36px;
+    border-radius: 40px;
+    font-weight: 700;
+    font-size: 17px;
+    border: none;
+    cursor: pointer;
+    transition: 0.25s;
+}
+.btn:hover { background: #ffd941; transform: scale(1.02); box-shadow: 0 6px 20px rgba(241,196,15,0.3); }
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+}
+.btn-outline:hover { background: var(--gold); color: var(--dark); }
+
+/* ——— Заголовки секций ——— */
+.section-title {
+    font-size: 34px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 12px;
+}
+.section-sub {
+    text-align: center;
+    font-size: 17px;
+    color: var(--gray);
+    margin-bottom: 36px;
+}
+
+/* ——— Сетки ——— */
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 28px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 28px; }
+
+/* ——— Карточки ——— */
+.card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px 20px 28px;
+    box-shadow: var(--card-shadow);
+    transition: 0.25s;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+.card h3 { font-size: 19px; margin-bottom: 8px; color: var(--dark); }
+.card p { font-size: 14px; color: var(--gray); }
+
+/* ——— Футер ——— */
+footer {
+    background: #06101c;
+    color: #6a7a8a;
+    text-align: center;
+    padding: 24px 0;
+    font-size: 14px;
+    border-top: 1px solid #1a2a3a;
+    margin-top: 40px;
+}
+
+/* ——— Адаптив ——— */
+@media (max-width: 768px) {
+    .header-flex { flex-direction: column; align-items: stretch; text-align: center; }
+    nav { justify-content: center; }
+    nav a { padding: 4px 12px; font-size: 14px; }
+    .section-title { font-size: 27px; }
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beijing Laitian — главная</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            background: linear-gradient(135deg, #0b1a2e 0%, #1a3a5c 100%);
+            color: #fff;
+            padding: 70px 0 80px;
+            text-align: center;
+        }
+        .hero h1 { font-size: 42px; }
+        .hero h1 span { color: var(--gold); }
+        .hero p { font-size: 20px; max-width: 700px; margin: 16px auto 30px; opacity: 0.9; }
+        .hero-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px 30px; margin-top: 30px; font-weight: 500; }
+        .adv-item { border-left: 4px solid var(--gold); }
+        .about-preview { background: #fff; padding: 60px 0; }
+        .about-preview .flex { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+        .about-preview .flex > div { flex: 1; }
+        .stats { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 16px; }
+        .stats span { display: block; font-size: 28px; color: var(--gold); font-weight: 700; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">BEIJING LAITIAN <span>✦</span><small>Technology Engineering Co., Ltd.</small></div>
+        <nav>
+            <a href="index.html" class="active">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="about.html">О компании</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+        <div class="header-phone">📞 +86 10 1234 5678</div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>Надёжные запчасти для <span>горно-металлургической</span> отрасли</h1>
+        <p>Дробилки, грохоты, литейное оборудование, экскаваторы — полный спектр деталей для вашего производства</p>
+        <a href="contacts.html" class="btn">Оставить заявку</a>
+        <div class="hero-tags">
+            <span>⚙️ Дробилки</span><span>📊 Грохоты</span><span>🏗️ Экскаваторы</span><span>🔥 Литейное</span>
+        </div>
+    </div>
+</section>
+
+<section class="advantages" style="padding:60px 0;">
+    <div class="container">
+        <h2 class="section-title">Почему выбирают нас</h2>
+        <div class="grid-4">
+            <div class="card adv-item"><h3>🔩 Высокое качество</h3><p>Износостойкие материалы, точная геометрия</p></div>
+            <div class="card adv-item"><h3>📦 Собственный склад</h3><p>Постоянное наличие ходовых позиций</p></div>
+            <div class="card adv-item"><h3>🔄 Аналоги для любой техники</h3><p>Hitachi, Komatsu, Liebherr и другие</p></div>
+            <div class="card adv-item"><h3>🚚 Оперативная доставка</h3><p>Отгрузка в регионы России</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="about-preview">
+    <div class="container">
+        <div class="flex">
+            <div>
+                <h2 style="font-size:30px;">О компании Beijing Laitian</h2>
+                <p style="color:var(--gray);">Производство и поставка запчастей для горно-обогатительных комбинатов и металлургических заводов с 2014 года.</p>
+                <div class="stats">
+                    <div><span>12+</span> лет на рынке</div>
+                    <div><span>150+</span> наименований</div>
+                    <div><span>95%</span> точность аналогов</div>
+                </div>
+                <a href="about.html" style="display:inline-block; margin-top:16px; color:var(--gold); font-weight:600;">Подробнее →</a>
+            </div>
+            <div style="background:#e8edf3; border-radius:16px; padding:40px; text-align:center; min-height:140px; display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--dark); font-weight:500;">
+                📍 Пекин — головной офис
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">© 2026 BEIJING LAITIAN TECHNOLOGY ENGINEERING CO., LTD.</div>
+</footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — Beijing Laitian</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cat-page { padding: 50px 0; }
+        .cat-card { border-top: 5px solid var(--dark); }
+        .cat-card ul { list-style: none; padding: 0; font-size: 14px; color: var(--gray); }
+        .cat-card ul li { padding: 4px 0; border-bottom: 1px solid #ecf0f3; }
+        .cat-card ul li:last-child { border: none; }
+        .badge { background: var(--gold); color: var(--dark); font-size: 12px; font-weight: 700; padding: 2px 12px; border-radius: 20px; display: inline-block; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">BEIJING LAITIAN <span>✦</span><small>Technology Engineering Co., Ltd.</small></div>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html" class="active">Каталог</a>
+            <a href="about.html">О компании</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+        <div class="header-phone">📞 +86 10 1234 5678</div>
+    </div>
+</header>
+
+<section class="cat-page">
+    <div class="container">
+        <h2 class="section-title">Каталог продукции</h2>
+        <p class="section-sub">Запчасти для горно-металлургического оборудования — от броней до гидроцилиндров</p>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:28px;">
+            <div class="card cat-card">
+                <h3>⛰️ Запчасти для дробилок</h3>
+                <ul>
+                    <li>Брони неподвижные и подвижные (конусные дробилки)</li>
+                    <li>Била и молотки (роторные дробилки)</li>
+                    <li>Футеровки камер дробления</li>
+                    <li>Валы эксцентриковые, подшипники</li>
+                </ul>
+                <span class="badge">В наличии</span>
+            </div>
+            <div class="card cat-card">
+                <h3>📐 Запчасти для грохотов</h3>
+                <ul>
+                    <li>Сита полиуретановые и резиновые</li>
+                    <li>Вибраторы (дебалансные, гидравлические)</li>
+                    <li>Пружины и опорные элементы</li>
+                    <li>Приводные валы и редукторы</li>
+                </ul>
+                <span class="badge">Под заказ</span>
+            </div>
+            <div class="card cat-card">
+                <h3>🏗️ Детали для экскаваторов</h3>
+                <ul>
+                    <li>Ковши экскаваторные (прямые, обратные)</li>
+                    <li>Зубья и адаптеры (для горной массы)</li>
+                    <li>Гидроцилиндры и штоки</li>
+                    <li>Пальцы, втулки, проушины</li>
+                </ul>
+                <span class="badge">В наличии</span>
+            </div>
+            <div class="card cat-card">
+                <h3>🔥 Литейное оборудование</h3>
+                <ul>
+                    <li>Изложницы (стальные, чугунные)</li>
+                    <li>Кокили для непрерывной разливки</li>
+                    <li>Литниковые системы и питатели</li>
+                    <li>Формовочные плиты и опоки</li>
+                </ul>
+                <span class="badge">В наличии</span>
+            </div>
+            <div class="card cat-card">
+                <h3>🔧 Металлургическое оборудование</h3>
+                <ul>
+                    <li>Ролики конвейерные и направляющие</li>
+                    <li>Редукторы и мотор-редукторы</li>
+                    <li>Муфты, тормоза, соединительные валы</li>
+                    <li>Узлы охлаждения и гидравлики</li>
+                </ul>
+                <span class="badge">Под заказ</span>
+            </div>
+            <div class="card cat-card">
+                <h3>📄 Изготовление на заказ</h3>
+                <ul>
+                    <li>По чертежам и эскизам заказчика</li>
+                    <li>Отливки любой сложности (сталь, чугун, бронза)</li>
+                    <li>Восстановление изношенных деталей</li>
+                    <li>Сертификация и контроль качества</li>
+                </ul>
+                <span class="badge">Индивидуально</span>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:44px;">
+            <p style="font-size:17px; color:var(--gray);">Не нашли нужную позицию? Мы изготовим её специально для вас.</p>
+            <a href="contacts.html" class="btn" style="margin-top:16px;">Отправить запрос</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">© 2026 BEIJING LAITIAN TECHNOLOGY ENGINEERING CO., LTD.</div>
+</footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О компании — Beijing Laitian</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-page { padding: 50px 0; background: #fff; }
+        .about-grid { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+        .about-grid > div { flex: 1; min-width: 280px; }
+        .about-grid h2 { font-size: 32px; margin-bottom: 16px; }
+        .about-grid p { color: var(--gray); margin-bottom: 14px; }
+        .values { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+        .values div { background: var(--light-bg); padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--gold); }
+        .values strong { color: var(--dark); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">BEIJING LAITIAN <span>✦</span><small>Technology Engineering Co., Ltd.</small></div>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="about.html" class="active">О компании</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+        <div class="header-phone">📞 +86 10 1234 5678</div>
+    </div>
+</header>
+
+<section class="about-page">
+    <div class="container">
+        <div class="about-grid">
+            <div>
+                <h2>Beijing Laitian Technology Engineering Co., Ltd.</h2>
+                <p><strong>Год основания:</strong> 2014</p>
+                <p><strong>Специализация:</strong> производство и международные поставки запасных частей для дробильно-сортировочного, литейного и карьерного оборудования.</p>
+                <p>Компания объединяет инженерный центр в Пекине и производственные мощности в промышленных зонах Китая. Мы работаем с горно-обогатительными комбинатами, металлургическими заводами и строительными компаниями в России, Казахстане и странах СНГ.</p>
+                <p>Наша команда — это инженеры-конструкторы, технологи-литейщики и логисты, которые обеспечивают полный цикл: от разработки чертежа до доставки деталей на склад заказчика.</p>
+            </div>
+            <div style="background:#e8edf3; border-radius:16px; padding:32px; text-align:center;">
+                <div style="font-size:48px; margin-bottom:10px;">🏭</div>
+                <h3 style="color:var(--dark);">Производство в Китае</h3>
+                <p style="color:var(--gray); font-size:14px;">Заводы оснащены современными литейными и обрабатывающими станками с ЧПУ.</p>
+                <hr style="margin:20px 0; border-color:#d0d8e0;">
+                <div style="font-size:48px; margin-bottom:10px;">📦</div>
+                <h3 style="color:var(--dark);">Склад в РФ</h3>
+                <p style="color:var(--gray); font-size:14px;">Быстрая отгрузка со склада в Москве и Новосибирске.</p>
+            </div>
+        </div>
+
+        <div style="margin-top:44px;">
+            <h3 style="font-size:26px; text-align:center;">Наши ценности</h3>
+            <div class="values">
+                <div><strong>🔧 Качество</strong> — контроль на всех этапах производства</div>
+                <div><strong>⏱️ Скорость</strong> — сокращение времени простоя вашего оборудования</div>
+                <div><strong>🤝 Надёжность</strong> — гарантия на все поставляемые детали</div>
+                <div><strong>📈 Развитие</strong> — постоянное обновление номенклатуры</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">© 2026 BEIJING LAITIAN TECHNOLOGY ENGINEERING CO., LTD.</div>
+</footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — Beijing Laitian</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contacts-page { padding: 50px 0; background: #fff; }
+        .contacts-flex { display: flex; flex-wrap: wrap; gap: 40px; }
+        .contacts-flex > div { flex: 1; min-width: 280px; }
+        .info-block { background: var(--light-bg); padding: 24px 28px; border-radius: 14px; margin-bottom: 16px; }
+        .info-block strong { color: var(--dark); font-size: 17px; display: block; margin-bottom: 4px; }
+        .info-block a { color: var(--gold); font-weight: 600; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 4px; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 12px 16px; border: 2px solid #dce2e9; border-radius: 10px;
+            font-size: 15px; transition: 0.2s; font-family: inherit;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(241,196,15,0.15);
+        }
+        .form-group textarea { height: 120px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width:600px){ .form-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">BEIJING LAITIAN <span>✦</span><small>Technology Engineering Co., Ltd.</small></div>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="about.html">О компании</a>
+            <a href="contacts.html" class="active">Контакты</a>
+        </nav>
+        <div class="header-phone">📞 +86 10 1234 5678</div>
+    </div>
+</header>
+
+<section class="contacts-page">
+    <div class="container">
+        <h2 class="section-title">Свяжитесь с нами</h2>
+        <p class="section-sub">Мы ответим на ваш запрос в течение 24 часов</p>
+
+        <div class="contacts-flex">
+            <div>
+                <div class="info-block">
+                    <strong>📞 Телефон</strong>
+                    <a href="tel:+861012345678">+86 10 1234 5678</a><br>
+                    <span style="color:var(--gray); font-size:14px;">WhatsApp / Telegram: +86 138 0000 1111</span>
+                </div>
+                <div class="info-block">
+                    <strong>✉️ E-mail</strong>
+                    <a href="mailto:info@bjlaitian.com">info@bjlaitian.com</a><br>
+                    <span style="color:var(--gray); font-size:14px;">Для срочных запросов: sales@bjlaitian.com</span>
+                </div>
+                <div class="info-block">
+                    <strong>📍 Адрес</strong>
+                    Пекин, район Хайдянь,<br>ул. Чжунгуаньцунь, д. 88, офис 1201
+                </div>
+                <div class="info-block">
+                    <strong>🕒 Режим работы</strong>
+                    Пн–Пт: 9:00 – 18:00 (по пекинскому времени)<br>
+                    Сб–Вс: по предварительной договорённости
+                </div>
+            </div>
+
+            <div>
+                <form action="#" method="POST" style="background:var(--light-bg); padding:30px; border-radius:16px;">
+                    <h3 style="margin-bottom:18px;">Отправить запрос</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ваше имя *</label>
+                            <input type="text" name="name" required placeholder="Иван Иванов">
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон *</label>
+                            <input type="tel" name="phone" required placeholder="+7 900 123-45-67">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail *</label>
+                        <input type="email" name="email" required placeholder="info@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Интересующая категория</label>
+                        <select name="category">
+                            <option>Дробилки / запчасти</option>
+                            <option>Грохоты / сита</option>
+                            <option>Экскаваторы / ковши</option>
+                            <option>Литейное оборудование</option>
+                            <option>Изготовление на заказ</option>
+                            <option>Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Сообщение *</label>
+                        <textarea name="message" required placeholder="Опишите вашу потребность, модель оборудования и желаемый срок поставки..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width:100%;">Отправить заявку</button>
+                    <p style="font-size:12px; color:var(--gray); margin-top:10px; text-align:center;">* обязательные поля. Мы свяжемся с вами в ближайшее время.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">© 2026 BEIJING LAITIAN TECHNOLOGY ENGINEERING CO., LTD.</div>
+</footer>
+
+</body>
+</html>
